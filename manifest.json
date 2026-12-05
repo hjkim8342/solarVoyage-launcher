@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.1.10",
+    "version": "0.1.11",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.10/SolarVoyage-macOS.zip",
-      "size": 376377630,
-      "sha256": "468D6D68C1C592174A7E75B2891A9316A4369111DCD85FBC123CC82871B1AC45"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.11/SolarVoyage-macOS.zip",
+      "size": 376377615,
+      "sha256": "A88F0E067D108DD0C9410A1424E34EBEAA8EE15765DDD3082BD4082393DD672B"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.10/SolarVoyage-Windows.zip",
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.11/SolarVoyage-Windows.zip",
       "size": 367943541,
-      "sha256": "2A46A41BACFB926CDC495229832F9587D4E60CC4CA0504ED6422CA5EABB87319"
+      "sha256": "77F97477881FBE9AAD2F422835E3857D6220165BE18A64D2BBB9542B79A50B71"
     },
     "date": "2026.12.06"
   },
@@ -27,6 +27,13 @@
     }
   },
   "history": [
+    {
+      "version": "0.1.11",
+      "date": "2026.12.06",
+      "notes": [
+        "게임 제목이 '태양계 산책'으로 바뀌었습니다 (메뉴 · 창 제목 · 런처)"
+      ]
+    },
     {
       "version": "0.1.10",
       "date": "2026.12.06",
