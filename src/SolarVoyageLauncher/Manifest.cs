@@ -31,11 +31,26 @@ public sealed class Manifest
         return http;
     }
 
+    /// <summary>GitHub API로 읽으면 방금 올린 버전도 바로 보인다 (raw 주소는 CDN이 5분까지 캐시한다).</summary>
+    public const string ApiUrl = "https://api.github.com/repos/hjkim8342/solarVoyage-launcher/contents/manifest.json?ref=main";
+
     public static async Task<Manifest> FetchAsync(CancellationToken ct)
     {
         using var http = NewClient(TimeSpan.FromSeconds(15));
-        // 쿼리를 붙여 CDN 캐시(최대 5분)를 건너뛴다: 방금 올린 버전도 바로 보이게.
-        var text = await http.GetStringAsync($"{Url}?t={DateTime.UtcNow.Ticks}", ct);
+        string text;
+        try
+        {
+            using var req = new HttpRequestMessage(HttpMethod.Get, ApiUrl);
+            req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github.raw+json"));
+            using var resp = await http.SendAsync(req, ct);
+            resp.EnsureSuccessStatusCode();
+            text = await resp.Content.ReadAsStringAsync(ct);
+        }
+        catch (Exception) when (!ct.IsCancellationRequested)
+        {
+            // API 한도(시간당 60번)를 넘었거나 막혔으면 raw 주소로
+            text = await http.GetStringAsync(Url, ct);
+        }
         return JsonSerializer.Deserialize<Manifest>(text, Json) ?? throw new InvalidDataException("manifest.json을 읽지 못했습니다");
     }
 }
