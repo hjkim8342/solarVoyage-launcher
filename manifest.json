@@ -1,5 +1,18 @@
 {
-  "game": {},
+  "game": {
+    "version": "0.1.8",
+    "mac": {
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.8/SolarVoyage-macOS.zip",
+      "size": 376706768,
+      "sha256": "F1B9C2CF177373AEA47889B48185D4553865F480C0FDDB6083D192766EA7E761"
+    },
+    "windows": {
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.8/SolarVoyage-Windows.zip",
+      "size": 368006100,
+      "sha256": "D424C922C13F20C31A365A771262236CD49A4CA25767760D31E2464E25D486F7"
+    },
+    "date": "2026.12.06"
+  },
   "launcher": {
     "version": "1.0.0",
     "mac": {
@@ -14,6 +27,14 @@
     }
   },
   "history": [
+    {
+      "version": "0.1.8",
+      "date": "2026.12.06",
+      "notes": [
+        "런처로 설치 · 업데이트 시작: 공개 저장소 solarVoyage-launcher의 런처로 받으면 새 버전이 나올 때 자동으로 알려 줍니다",
+        "게임 내용은 v0.1.7과 같습니다"
+      ]
+    },
     {
       "version": "0.1.7",
       "date": "2026.12.01",
