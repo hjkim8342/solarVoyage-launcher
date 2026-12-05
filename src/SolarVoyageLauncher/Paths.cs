@@ -17,4 +17,11 @@ public static class Paths
     public static string GameOld => Path.Combine(Root, "game.old");
     public static string Downloads => Path.Combine(Root, "downloads");
     public static string StateFile => Path.Combine(Root, "installed.json");
+
+    /// <summary>화면에 보일 경로: 홈 폴더는 ~ 로 줄인다.</summary>
+    public static string Display(string path)
+    {
+        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        return !OperatingSystem.IsWindows() && path.StartsWith(home) ? "~" + path[home.Length..] : path;
+    }
 }
