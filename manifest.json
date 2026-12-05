@@ -14,16 +14,16 @@
     "date": "2026.12.06"
   },
   "launcher": {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/launcher-v1.0.0/SolarVoyageLauncher-macOS.zip",
-      "size": 97262446,
-      "sha256": "8F3A05ED1CF78CBF81E2C2D9D47A0D81804C268E00715980480FBF8D81C4DF34"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/launcher-v1.0.1/SolarVoyageLauncher-macOS.zip",
+      "size": 97262778,
+      "sha256": "F94150574C7F94E390250908CD3DA59BBA3EC643C7DD3B2B8D0B9989C6863A56"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/launcher-v1.0.0/SolarVoyageLauncher-Windows.zip",
-      "size": 45241559,
-      "sha256": "25532B7AFD047DACD1FE951D429DE6C04BA60E37A27A0581BEDDCABEEADFBD4A"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/launcher-v1.0.1/SolarVoyageLauncher-Windows.zip",
+      "size": 45241461,
+      "sha256": "47D1009CADE150BF6469B6289B8CF3E06DF8C7F8448EAC1484466D6307BE01AA"
     }
   },
   "history": [
