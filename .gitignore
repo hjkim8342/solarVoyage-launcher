@@ -1,0 +1,7 @@
+bin/
+obj/
+out/
+.DS_Store
+*.user
+.vs/
+.idea/

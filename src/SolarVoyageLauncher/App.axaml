@@ -1,0 +1,128 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SolarVoyageLauncher.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <!-- 게임 UI와 같은 색 (SolarVoyage.uss :root) -->
+    <SolidColorBrush x:Key="Ink" Color="#E9F1FF" />
+    <SolidColorBrush x:Key="Dim" Color="#8A99AD" />
+    <SolidColorBrush x:Key="Faint" Color="#59E9F1FF" />
+    <SolidColorBrush x:Key="Accent" Color="#7FD4FF" />
+    <SolidColorBrush x:Key="Warm" Color="#FFB46B" />
+    <SolidColorBrush x:Key="Good" Color="#78E6AA" />
+    <SolidColorBrush x:Key="Glass" Color="#94070B13" />
+    <SolidColorBrush x:Key="GlassStrong" Color="#DB070B13" />
+    <SolidColorBrush x:Key="Line" Color="#17FFFFFF" />
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    </Style>
+    <Style Selector="TextBlock.caps">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="LetterSpacing" Value="3" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{StaticResource Dim}" />
+    </Style>
+    <Style Selector="TextBlock.dim">
+      <Setter Property="Foreground" Value="{StaticResource Dim}" />
+    </Style>
+
+    <Style Selector="Border.glass">
+      <Setter Property="Background" Value="{StaticResource Glass}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+    </Style>
+
+    <!-- 큰 버튼: 하늘색 (게임 시작 · 설치 · 업데이트) -->
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{StaticResource Accent}" />
+      <Setter Property="Foreground" Value="#06101A" />
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="CornerRadius" Value="11" />
+      <Setter Property="Height" Value="52" />
+      <Setter Property="MinWidth" Value="190" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#A6E2FF" />
+      <Setter Property="Foreground" Value="#06101A" />
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#5FC2F2" />
+      <Setter Property="Foreground" Value="#06101A" />
+    </Style>
+    <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#2A7FD4FF" />
+      <Setter Property="Foreground" Value="#998A99AD" />
+    </Style>
+    <!-- 취소: 테두리만 -->
+    <Style Selector="Button.primary.cancel /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#14FFFFFF" />
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      <Setter Property="BorderBrush" Value="#33FFFFFF" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.primary.cancel:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#22FFFFFF" />
+    </Style>
+
+    <!-- 글자 버튼 (설치 폴더 · 다시 설치 ...) -->
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{StaticResource Dim}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0,0,18,0" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{StaticResource Accent}" />
+    </Style>
+    <Style Selector="Button.link:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.link:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#558A99AD" />
+    </Style>
+
+    <!-- 런처 업데이트 알림 버튼 -->
+    <Style Selector="Button.pill">
+      <Setter Property="Background" Value="#267FD4FF" />
+      <Setter Property="Foreground" Value="{StaticResource Accent}" />
+      <Setter Property="BorderBrush" Value="#557FD4FF" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Padding" Value="14,6" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.pill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#3A7FD4FF" />
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      <Setter Property="BorderBrush" Value="#887FD4FF" />
+    </Style>
+
+    <Style Selector="ProgressBar.thin">
+      <Setter Property="Height" Value="4" />
+      <Setter Property="MinHeight" Value="4" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="Foreground" Value="{StaticResource Accent}" />
+      <Setter Property="Background" Value="#14FFFFFF" />
+    </Style>
+
+    <!-- 업데이트 소식 스크롤바: 게임 목록과 같은 가는 트랙 -->
+    <Style Selector="ScrollBar:vertical">
+      <Setter Property="Width" Value="6" />
+      <Setter Property="AllowAutoHide" Value="True" />
+    </Style>
+  </Application.Styles>
+</Application>
