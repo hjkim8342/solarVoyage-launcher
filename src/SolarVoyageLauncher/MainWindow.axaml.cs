@@ -7,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 
 namespace SolarVoyageLauncher;
@@ -29,6 +30,7 @@ public partial class MainWindow : Window
         LauncherVersionText.Text = $"런처 v{SelfUpdater.CurrentVersion.ToString(3)}";
         PrimaryButton.Click += OnPrimary;
         OpenFolderButton.Click += (_, _) => Try(GameInstall.OpenFolder);
+        ChangeFolderButton.Click += (_, _) => _ = ChangeFolderAsync();
         ReinstallButton.Click += (_, _) => _ = InstallAsync(reinstall: true);
         PlayOldButton.Click += (_, _) => Play();
         ReleasesButton.Click += (_, _) => Try(() => GameInstall.OpenUrl(Manifest.ReleasesPage));
@@ -48,6 +50,10 @@ public partial class MainWindow : Window
                 await InstallAsync(reinstall: false);
             if (Program.Args.Contains("--auto-launcher-update") && LauncherUpdateButton.IsVisible)
                 await UpdateLauncherAsync();
+            // 확인용: --move-to <폴더> (설치 폴더 변경을 고르는 창 없이 바로)
+            var mv = Array.IndexOf(Program.Args, "--move-to");
+            if (mv >= 0 && mv + 1 < Program.Args.Length)
+                await ChangeFolderAsync(Program.Args[mv + 1]);
             await SnapshotIfAsked();
         };
         Closing += (_, e) =>
@@ -101,6 +107,7 @@ public partial class MainWindow : Window
         PlayOldButton.IsVisible = p == Phase.UpdateAvailable;
         ReinstallButton.IsEnabled = _manifest != null && _installed != null && p is Phase.Ready or Phase.UpdateAvailable or Phase.Offline;
         ReinstallButton.IsVisible = _installed != null;
+        ChangeFolderButton.IsEnabled = p is not (Phase.Busy or Phase.Running or Phase.Checking);
         StatusDot.Fill = p switch
         {
             Phase.Ready or Phase.Running => Res("Good"),
@@ -114,10 +121,10 @@ public partial class MainWindow : Window
             Phase.Offline when _installed != null => ("게임 시작", true, "업데이트를 확인하지 못했습니다",
                 $"설치된 v{_installed}로 시작할 수 있습니다 · 인터넷 연결을 확인해 주세요"),
             Phase.Offline => ("다시 시도", true, "서버에 연결하지 못했습니다", "인터넷 연결을 확인한 뒤 다시 시도해 주세요"),
-            Phase.NotInstalled => ("설치", true, $"태양계 산책 v{latest!.Version}", $"받을 크기 {Format.Bytes(size)} · 설치 위치 {Paths.Display(Paths.Root)}"),
+            Phase.NotInstalled => ("설치", true, $"태양계 둘러보기 v{latest!.Version}", $"받을 크기 {Format.Bytes(size)} · 설치 위치 {Paths.Display(Paths.Root)}"),
             Phase.UpdateAvailable => ("업데이트", true, $"새 버전 v{latest!.Version}",
                 $"설치된 버전 v{_installed} · 받을 크기 {Format.Bytes(size)}"),
-            Phase.Ready => ("게임 시작", true, $"최신 버전입니다 · v{_installed}", "준비되었습니다"),
+            Phase.Ready => ("게임 시작", true, $"최신 버전입니다 · v{_installed}", $"준비되었습니다 · 설치 위치 {Paths.Display(Paths.Root)}"),
             Phase.Running => ("실행 중", false, $"게임 실행 중 · v{_installed}", "게임을 끄면 런처가 다시 열립니다"),
             _ => ("취소", true, title ?? "", detail ?? ""),
         };
@@ -197,6 +204,57 @@ public partial class MainWindow : Window
             GameInstall.CleanupPartial();
             Refresh();
             StatusTitle.Text = $"{verb}하지 못했습니다";
+            StatusDetail.Text = ex.Message;
+            StatusDot.Fill = Res("Warm");
+        }
+        finally
+        {
+            Progress.IsIndeterminate = false;
+            _busy = null;
+        }
+    }
+
+    // ── 설치 폴더 변경 ──────────────────────────────────
+
+    private async Task ChangeFolderAsync(string? picked = null)
+    {
+        if (_phase is Phase.Busy or Phase.Running or Phase.Checking)
+            return;
+        if (picked == null)
+        {
+            var start = await StorageProvider.TryGetFolderFromPathAsync(new Uri(Directory.Exists(Paths.Root) ? Paths.Root : Paths.DefaultRoot));
+            var folders = await StorageProvider.OpenFolderPickerAsync(new Avalonia.Platform.Storage.FolderPickerOpenOptions
+            {
+                Title = "게임을 설치할 폴더 고르기 (그 안에 SolarVoyage 폴더를 만듭니다)",
+                AllowMultiple = false,
+                SuggestedStartLocation = start,
+            });
+            picked = folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
+            if (picked == null)
+                return;
+        }
+        var root = Paths.RootForPicked(picked);
+        if (Paths.SamePath(root, Paths.Root))
+        {
+            StatusDetail.Text = $"이미 이 폴더에 설치되어 있습니다 · {Paths.Display(root)}";
+            return;
+        }
+        _busy = new CancellationTokenSource();
+        Progress.IsIndeterminate = true;
+        SetPhase(Phase.Busy, "설치 폴더 변경", $"{Paths.Display(Paths.Root)} → {Paths.Display(root)}");
+        PrimaryButton.IsEnabled = false; // 옮기는 중에는 멈추지 않는다 (반쯤 옮긴 채로 남지 않게)
+        try
+        {
+            await GameInstall.MoveRootAsync(root, phase => Dispatcher.UIThread.Invoke(() => StatusTitle.Text = $"설치 폴더 변경 — {phase}"), CancellationToken.None);
+            Refresh();
+            ShowNotes();
+            StatusTitle.Text = "설치 폴더를 바꿨습니다";
+            StatusDetail.Text = $"설치 위치 {Paths.Display(Paths.Root)}";
+        }
+        catch (Exception ex)
+        {
+            Refresh();
+            StatusTitle.Text = "설치 폴더를 바꾸지 못했습니다";
             StatusDetail.Text = ex.Message;
             StatusDot.Fill = Res("Warm");
         }

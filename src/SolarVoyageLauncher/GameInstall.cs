@@ -110,6 +110,137 @@ public static class GameInstall
         }
     }
 
+    /// <summary>
+    /// 설치 위치 바꾸기. 설치된 게임(game/ · installed.json)이 있으면 새 위치로 옮긴다
+    /// (같은 디스크면 이름만 바꾸고, 다른 디스크면 복사한 뒤 원래 것을 지운다). 새 위치에 이미 게임이 있고
+    /// 지금 설치된 게임이 없으면 그 게임을 그대로 쓴다.
+    /// </summary>
+    public static Task MoveRootAsync(string newRoot, Action<string> phase, CancellationToken ct) => Task.Run(() =>
+    {
+        var oldRoot = Paths.Root;
+        if (Paths.SamePath(newRoot, oldRoot))
+            return;
+        if (Paths.IsInside(newRoot, oldRoot) || Paths.IsInside(oldRoot, newRoot))
+            throw new IOException("지금 설치 폴더 안이나 그 바깥 폴더로는 옮길 수 없습니다. 다른 폴더를 골라 주세요.");
+        Directory.CreateDirectory(newRoot);
+        // 쓸 수 있는 곳인지
+        var probe = Path.Combine(newRoot, ".write-test");
+        try
+        {
+            File.WriteAllText(probe, "ok");
+            File.Delete(probe);
+        }
+        catch (Exception e) when (e is UnauthorizedAccessException or IOException)
+        {
+            throw new IOException("이 폴더에는 쓸 수 없습니다. 다른 폴더를 골라 주세요.");
+        }
+
+        CleanupPartial();
+        var oldGame = Paths.Game;
+        var oldState = Paths.StateFile;
+        var hasGame = Directory.Exists(oldGame);
+        var newGame = Path.Combine(newRoot, "game");
+        var newState = Path.Combine(newRoot, "installed.json");
+        if (hasGame && Directory.Exists(newGame))
+            throw new IOException("고른 폴더에 이미 게임이 있습니다. 빈 폴더를 골라 주세요.");
+        if (hasGame)
+        {
+            long need = DirectorySize(oldGame);
+            if (!SameVolume(oldRoot, newRoot) && !Downloader.EnoughSpace(newRoot, need + (64L << 20)))
+                throw new IOException($"고른 폴더의 디스크 공간이 부족합니다. 약 {Format.Bytes(need)}가 필요합니다.");
+            phase($"옮기는 중 · {Format.Bytes(need)}");
+            MoveDirectory(oldGame, newGame, ct);
+            if (File.Exists(oldState))
+            {
+                File.Copy(oldState, newState, overwrite: true);
+                File.Delete(oldState);
+            }
+        }
+        Paths.SetRoot(newRoot);
+        // 옛 설치 폴더가 비었으면 지운다 (기본 폴더는 설정 파일이 있어 남는다)
+        try
+        {
+            if (!Paths.SamePath(oldRoot, Paths.DefaultRoot) && Directory.Exists(oldRoot) && !Directory.EnumerateFileSystemEntries(oldRoot).Any())
+                Directory.Delete(oldRoot);
+        }
+        catch
+        {
+            // 남아 있어도 문제없다
+        }
+    }, ct);
+
+    private static bool SameVolume(string a, string b)
+    {
+        try
+        {
+            return string.Equals(Path.GetPathRoot(Path.GetFullPath(a)), Path.GetPathRoot(Path.GetFullPath(b)), StringComparison.OrdinalIgnoreCase)
+                   && (OperatingSystem.IsWindows() || VolumeOf(a) == VolumeOf(b));
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static string VolumeOf(string path)
+    {
+        // macOS: /Volumes/<디스크>/... 는 외장 디스크, 나머지는 시스템 디스크
+        var full = Path.GetFullPath(path);
+        var parts = full.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length >= 2 && parts[0] == "Volumes" ? "/Volumes/" + parts[1] : "/";
+    }
+
+    private static long DirectorySize(string dir)
+        => new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length);
+
+    /// <summary>폴더 옮기기: 같은 디스크면 이름 바꾸기, 아니면 복사 → 확인 → 원래 것 지우기. 복사 중 실패하면 복사본을 지운다.</summary>
+    private static void MoveDirectory(string from, string to, CancellationToken ct)
+    {
+        try
+        {
+            Directory.Move(from, to);
+            return;
+        }
+        catch (IOException) when (!Directory.Exists(to))
+        {
+            // 다른 디스크: 아래에서 복사
+        }
+        try
+        {
+            if (OperatingSystem.IsMacOS())
+            {
+                // ditto: 앱 번들의 실행 권한 · 서명 · 링크를 그대로 복사한다
+                using var p = Process.Start(new ProcessStartInfo("/usr/bin/ditto", [from, to]) { UseShellExecute = false, RedirectStandardError = true })!;
+                var err = p.StandardError.ReadToEnd();
+                p.WaitForExit();
+                if (p.ExitCode != 0)
+                    throw new IOException("복사하지 못했습니다: " + err.Trim());
+            }
+            else
+                CopyDirectory(from, to, ct);
+            if (DirectorySize(to) != DirectorySize(from))
+                throw new IOException("복사한 크기가 원래와 다릅니다.");
+        }
+        catch
+        {
+            Downloader.TryDelete(to);
+            throw;
+        }
+        Downloader.TryDelete(from);
+    }
+
+    private static void CopyDirectory(string from, string to, CancellationToken ct)
+    {
+        Directory.CreateDirectory(to);
+        foreach (var f in Directory.EnumerateFiles(from))
+        {
+            ct.ThrowIfCancellationRequested();
+            File.Copy(f, Path.Combine(to, Path.GetFileName(f)), overwrite: true);
+        }
+        foreach (var d in Directory.EnumerateDirectories(from))
+            CopyDirectory(d, Path.Combine(to, Path.GetFileName(d)), ct);
+    }
+
     public static Process Launch()
     {
         var exe = FindExecutable() ?? throw new FileNotFoundException("게임 파일을 찾지 못했습니다. 다시 설치해 주세요.");

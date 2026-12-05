@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="SolarVoyageLauncher.MainWindow"
-        Title="태양계 산책"
+        Title="태양계 둘러보기"
         Width="1040" Height="640" MinWidth="880" MinHeight="560"
         WindowStartupLocation="CenterScreen"
         Background="#04060B"
@@ -37,7 +37,7 @@
       <!-- 제목 -->
       <Grid ColumnDefinitions="*,Auto">
         <StackPanel>
-          <TextBlock Text="태양계 산책" FontSize="50" FontWeight="Light" LetterSpacing="2" />
+          <TextBlock Text="태양계 둘러보기" FontSize="50" FontWeight="Light" LetterSpacing="2" />
           <TextBlock Classes="caps" Text="실제 크기의 태양계" Margin="3,6,0,0" />
         </StackPanel>
         <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Spacing="10">
@@ -69,6 +69,7 @@
             <ProgressBar x:Name="Progress" Classes="thin" Margin="18,12,0,0" Minimum="0" Maximum="1" IsVisible="False" />
             <StackPanel Orientation="Horizontal" Margin="18,12,0,0">
               <Button x:Name="OpenFolderButton" Classes="link" Content="설치 폴더 열기" />
+              <Button x:Name="ChangeFolderButton" Classes="link" Content="설치 폴더 변경" />
               <Button x:Name="ReinstallButton" Classes="link" Content="다시 설치" />
               <Button x:Name="PlayOldButton" Classes="link" Content="업데이트 없이 시작" IsVisible="False" />
               <Button x:Name="ReleasesButton" Classes="link" Content="모든 버전" />
