@@ -19,7 +19,7 @@ dotnet publish $PROJ -c Release -r win-x64 --self-contained -p:PublishSingleFile
   -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true \
   -p:DebugType=none -o $OUT/win >/dev/null
 mkdir -p $OUT/win-zip && cp $OUT/win/SolarVoyageLauncher.exe $OUT/win-zip/
-(cd $OUT/win-zip && ditto -c -k . $OUT/SolarVoyageLauncher-Windows.zip)
+(cd $OUT/win-zip && ditto -c -k --norsrc --noextattr . $OUT/SolarVoyageLauncher-Windows.zip)
 
 # macOS: 두 CPU용을 따로 만들어 한 .app에 넣고, 실행 스크립트가 맞는 쪽을 고른다
 APP="$OUT/해님네 산책.app"
