@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="SolarVoyageLauncher.MainWindow"
-        Title="solarVoyage"
+        Title="해님네 산책"
         Width="1040" Height="640" MinWidth="880" MinHeight="560"
         WindowStartupLocation="CenterScreen"
         Background="#04060B"
@@ -37,7 +37,7 @@
       <!-- 제목 -->
       <Grid ColumnDefinitions="*,Auto">
         <StackPanel>
-          <TextBlock Text="solarVoyage" FontSize="52" FontWeight="Light" LetterSpacing="1" />
+          <TextBlock Text="해님네 산책" FontSize="50" FontWeight="Light" LetterSpacing="2" />
           <TextBlock Classes="caps" Text="실제 크기의 태양계" Margin="3,6,0,0" />
         </StackPanel>
         <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Spacing="10">

@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- 런처 버전: 올리면 tools/publish_launcher.sh가 새 런처를 배포하고, 켜져 있는 런처들이 스스로 업데이트한다 -->
-    <Version>1.0.2</Version>
+    <Version>1.0.3</Version>
     <AssemblyName>SolarVoyageLauncher</AssemblyName>
     <RootNamespace>SolarVoyageLauncher</RootNamespace>
     <ApplicationIcon>Assets/icon.ico</ApplicationIcon>

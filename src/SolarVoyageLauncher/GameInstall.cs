@@ -37,11 +37,29 @@ public static class GameInstall
         {
             if (OperatingSystem.IsMacOS())
             {
-                var app = Directory.EnumerateDirectories(Paths.Game, "SolarVoyage.app", SearchOption.AllDirectories).FirstOrDefault();
-                var exe = app == null ? null : Path.Combine(app, "Contents", "MacOS", "SolarVoyage");
-                return exe != null && File.Exists(exe) ? exe : null;
+                var app = Directory.EnumerateDirectories(Paths.Game, "*.app", SearchOption.AllDirectories).FirstOrDefault();
+                if (app == null)
+                    return null;
+                // 실행 파일 이름은 Info.plist의 CFBundleExecutable (제품 이름이 바뀌어도 따라간다)
+                var exe = Path.Combine(app, "Contents", "MacOS", BundleExecutable(app) ?? "SolarVoyage");
+                return File.Exists(exe) ? exe : null;
             }
             return Directory.EnumerateFiles(Paths.Game, "SolarVoyage.exe", SearchOption.AllDirectories).FirstOrDefault();
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static string? BundleExecutable(string app)
+    {
+        try
+        {
+            var doc = System.Xml.Linq.XDocument.Load(Path.Combine(app, "Contents", "Info.plist"));
+            var keys = doc.Descendants("key").ToList();
+            var key = keys.FirstOrDefault(k => k.Value == "CFBundleExecutable");
+            return (key?.NextNode as System.Xml.Linq.XElement)?.Value;
         }
         catch
         {
