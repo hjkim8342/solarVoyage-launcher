@@ -1,6 +1,18 @@
 {
   "game": {},
-  "launcher": {},
+  "launcher": {
+    "version": "1.0.0",
+    "mac": {
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/launcher-v1.0.0/SolarVoyageLauncher-macOS.zip",
+      "size": 97262446,
+      "sha256": "8F3A05ED1CF78CBF81E2C2D9D47A0D81804C268E00715980480FBF8D81C4DF34"
+    },
+    "windows": {
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/launcher-v1.0.0/SolarVoyageLauncher-Windows.zip",
+      "size": 45241559,
+      "sha256": "25532B7AFD047DACD1FE951D429DE6C04BA60E37A27A0581BEDDCABEEADFBD4A"
+    }
+  },
   "history": [
     {
       "version": "0.1.7",
