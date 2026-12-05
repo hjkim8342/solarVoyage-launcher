@@ -22,7 +22,7 @@ mkdir -p $OUT/win-zip && cp $OUT/win/SolarVoyageLauncher.exe $OUT/win-zip/
 (cd $OUT/win-zip && ditto -c -k --norsrc --noextattr . $OUT/SolarVoyageLauncher-Windows.zip)
 
 # macOS: 두 CPU용을 따로 만들어 한 .app에 넣고, 실행 스크립트가 맞는 쪽을 고른다
-APP="$OUT/해님네 산책.app"
+APP="$OUT/태양계 산책.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 for rid in osx-arm64 osx-x64; do
   dotnet publish $PROJ -c Release -r $rid --self-contained -p:DebugType=none -o "$APP/Contents/MacOS/$rid" >/dev/null
@@ -46,8 +46,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>해님네 산책</string>
-  <key>CFBundleDisplayName</key><string>해님네 산책</string>
+  <key>CFBundleName</key><string>태양계 산책</string>
+  <key>CFBundleDisplayName</key><string>태양계 산책</string>
   <key>CFBundleIdentifier</key><string>com.hjkim.solarvoyage.launcher</string>
   <key>CFBundleVersion</key><string>$VERSION</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
@@ -61,15 +61,15 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 PLIST
 # 인증서가 없어 임시(ad-hoc) 서명: Apple Silicon에서 실행되려면 최소한 이 서명이 있어야 한다
 codesign --force --deep --sign - "$APP"
-(cd $OUT && ditto -c -k --keepParent "해님네 산책.app" SolarVoyageLauncher-macOS.zip)
+(cd $OUT && ditto -c -k --keepParent "태양계 산책.app" SolarVoyageLauncher-macOS.zip)
 ls -l $OUT/*.zip
 
 [[ "${1:-}" == "--build" ]] && exit 0
 
 TAG=launcher-v$VERSION
 BASE=https://github.com/$REPO/releases/download/$TAG
-gh release create $TAG --repo $REPO --title "해님네 산책 런처 v$VERSION" \
-  --notes "해님네 산책 런처 v$VERSION — 게임 설치 · 업데이트 · 실행. 켜 둔 런처는 스스로 이 버전으로 업데이트합니다." \
+gh release create $TAG --repo $REPO --title "태양계 산책 런처 v$VERSION" \
+  --notes "태양계 산책 런처 v$VERSION — 게임 설치 · 업데이트 · 실행. 켜 둔 런처는 스스로 이 버전으로 업데이트합니다." \
   $OUT/SolarVoyageLauncher-macOS.zip $OUT/SolarVoyageLauncher-Windows.zip
 python3 $ROOT/tools/manifest.py launcher $VERSION $OUT/SolarVoyageLauncher-macOS.zip $OUT/SolarVoyageLauncher-Windows.zip \
   $BASE/SolarVoyageLauncher-macOS.zip $BASE/SolarVoyageLauncher-Windows.zip

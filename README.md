@@ -1,6 +1,6 @@
-# 해님네 산책 런처
+# 태양계 산책 런처
 
-실제 크기의 태양계를 날아다니는 게임 **해님네 산책** (영문 solarVoyage)의 런처입니다. 런처가 게임을 설치하고, 새 버전이 나오면 업데이트하고, 실행합니다.
+실제 크기의 태양계를 날아다니는 게임 **태양계 산책** (영문 solarVoyage)의 런처입니다. 런처가 게임을 설치하고, 새 버전이 나오면 업데이트하고, 실행합니다.
 
 ## 받기
 
@@ -8,7 +8,7 @@
 
 | 운영체제 | 파일 | 설치 |
 |---|---|---|
-| macOS 12 이상 (Apple Silicon · Intel) | `SolarVoyageLauncher-macOS.zip` | 압축을 풀고 `해님네 산책.app`을 응용 프로그램 폴더로 옮깁니다 |
+| macOS 12 이상 (Apple Silicon · Intel) | `SolarVoyageLauncher-macOS.zip` | 압축을 풀고 `태양계 산책.app`을 응용 프로그램 폴더로 옮깁니다 |
 | Windows 10 / 11 (64비트) | `SolarVoyageLauncher-Windows.zip` | 압축을 풀고 `SolarVoyageLauncher.exe`를 원하는 폴더에 둡니다 |
 
 런처를 켜고 **설치**를 누르면 게임(약 370 MB)을 받습니다. 그다음부터는 켤 때마다 새 버전을 확인해서 **업데이트** 버튼을 띄웁니다. 런처 자신도 스스로 업데이트합니다.

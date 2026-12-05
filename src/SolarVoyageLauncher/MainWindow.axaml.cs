@@ -114,7 +114,7 @@ public partial class MainWindow : Window
             Phase.Offline when _installed != null => ("게임 시작", true, "업데이트를 확인하지 못했습니다",
                 $"설치된 v{_installed}로 시작할 수 있습니다 · 인터넷 연결을 확인해 주세요"),
             Phase.Offline => ("다시 시도", true, "서버에 연결하지 못했습니다", "인터넷 연결을 확인한 뒤 다시 시도해 주세요"),
-            Phase.NotInstalled => ("설치", true, $"해님네 산책 v{latest!.Version}", $"받을 크기 {Format.Bytes(size)} · 설치 위치 {Paths.Display(Paths.Root)}"),
+            Phase.NotInstalled => ("설치", true, $"태양계 산책 v{latest!.Version}", $"받을 크기 {Format.Bytes(size)} · 설치 위치 {Paths.Display(Paths.Root)}"),
             Phase.UpdateAvailable => ("업데이트", true, $"새 버전 v{latest!.Version}",
                 $"설치된 버전 v{_installed} · 받을 크기 {Format.Bytes(size)}"),
             Phase.Ready => ("게임 시작", true, $"최신 버전입니다 · v{_installed}", "준비되었습니다"),

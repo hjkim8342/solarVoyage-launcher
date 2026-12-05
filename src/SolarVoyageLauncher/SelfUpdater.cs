@@ -77,12 +77,14 @@ public static class SelfUpdater
             var bundle = MacBundle() ?? throw new InvalidOperationException("런처 앱 위치를 찾지 못했습니다.");
             var fresh = Directory.EnumerateDirectories(dir, "*.app", SearchOption.TopDirectoryOnly).FirstOrDefault()
                         ?? throw new FileNotFoundException("새 런처 앱이 없습니다.");
+            // 새 앱 이름(제목이 바뀌었으면 새 이름)으로 같은 폴더에 넣는다
+            var target = Path.Combine(Path.GetDirectoryName(bundle)!, Path.GetFileName(fresh));
             // 런처가 꺼질 때까지 기다렸다가 번들을 바꾸고 다시 연다.
             const string script = """
                 while kill -0 "$1" 2>/dev/null; do sleep 0.2; done
-                rm -rf "$2" && mv "$3" "$2" && xattr -dr com.apple.quarantine "$2" 2>/dev/null
+                rm -rf "$2" && rm -rf "$5" && mv "$3" "$5" && xattr -dr com.apple.quarantine "$5" 2>/dev/null
                 rm -rf "$4"
-                open "$2"
+                open "$5"
                 """;
             var psi = new ProcessStartInfo("/bin/sh") { UseShellExecute = false };
             psi.ArgumentList.Add("-c");
@@ -92,6 +94,7 @@ public static class SelfUpdater
             psi.ArgumentList.Add(bundle);
             psi.ArgumentList.Add(fresh);
             psi.ArgumentList.Add(dir);
+            psi.ArgumentList.Add(target);
             Process.Start(psi);
             return true;
         }
