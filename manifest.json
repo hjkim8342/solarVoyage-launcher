@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.1.11",
+    "version": "0.1.12",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.11/SolarVoyage-macOS.zip",
-      "size": 376377615,
-      "sha256": "A88F0E067D108DD0C9410A1424E34EBEAA8EE15765DDD3082BD4082393DD672B"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.12/SolarVoyage-macOS.zip",
+      "size": 376378575,
+      "sha256": "665D99D877694AF25808E54097EF653AB361F6DB8F779715FDF723A9226B01C4"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.11/SolarVoyage-Windows.zip",
-      "size": 367943541,
-      "sha256": "77F97477881FBE9AAD2F422835E3857D6220165BE18A64D2BBB9542B79A50B71"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.12/SolarVoyage-Windows.zip",
+      "size": 367944496,
+      "sha256": "B8E3B4FF3F706634FAF319586B998B6449EFE5D6B643775039C1F78F2FDF38F6"
     },
     "date": "2026.12.06"
   },
@@ -27,6 +27,18 @@
     }
   },
   "history": [
+    {
+      "version": "0.1.12",
+      "date": "2026.12.06",
+      "notes": [
+        "게임 제목이 '태양계 둘러보기'로 바뀌었습니다 (메뉴 · 창 제목 · 런처)",
+        "Y: 조종석 시점 — 우주선 안에서 앞 유리 너머를 봅니다 (드래그로 둘러보기, 다시 누르면 하던 시점으로)",
+        "N: 이름표 켜기 / 끄기",
+        "F · G로 가는 중이나 선회 중에 Z / C로 롤을 해도 멈추지 않습니다",
+        "갈 수 있는 범위를 넓혔습니다: 100 AU → 목록의 가장 먼 혜성이 가는 곳까지 (약 36만 AU)",
+        "런처 v1.0.5: 설치 폴더를 바꿀 수 있습니다 (설치된 게임도 함께 옮깁니다)"
+      ]
+    },
     {
       "version": "0.1.11",
       "date": "2026.12.06",
