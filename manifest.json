@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.1.13",
+    "version": "0.1.14",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.13/SolarVoyage-macOS.zip",
-      "size": 376378476,
-      "sha256": "6B10007B4D532D8041857B413A28BEB957028F658B02EDA6C24F073A06384928"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.14/SolarVoyage-macOS.zip",
+      "size": 376378511,
+      "sha256": "410276F2A142D0B5E04AC1843810DC39C67DA403D9F610D661FB7E80D867FC8E"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.13/SolarVoyage-Windows.zip",
-      "size": 367944372,
-      "sha256": "B47EC95A1995E4B6641907A88AAC81E68B78475D96CA82AC0CC597E591B5F167"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.14/SolarVoyage-Windows.zip",
+      "size": 367944408,
+      "sha256": "CDD40838CFA2D622A8F6CA473CCD1D5A7359956338C4586C9F7E5F38B21C31A5"
     },
     "date": "2026.12.06"
   },
@@ -27,6 +27,13 @@
     }
   },
   "history": [
+    {
+      "version": "0.1.14",
+      "date": "2026.12.06",
+      "notes": [
+        "조종석 시점(Y): 우주선 기수 끝에서 정면을 봅니다. 우주선을 숨겨 화면 전체로 바깥을 볼 수 있습니다 (나오면 다시 보입니다)"
+      ]
+    },
     {
       "version": "0.1.13",
       "date": "2026.12.06",
