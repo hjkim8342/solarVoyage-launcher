@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.1.12",
+    "version": "0.1.13",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.12/SolarVoyage-macOS.zip",
-      "size": 376378575,
-      "sha256": "665D99D877694AF25808E54097EF653AB361F6DB8F779715FDF723A9226B01C4"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.13/SolarVoyage-macOS.zip",
+      "size": 376378476,
+      "sha256": "6B10007B4D532D8041857B413A28BEB957028F658B02EDA6C24F073A06384928"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.12/SolarVoyage-Windows.zip",
-      "size": 367944496,
-      "sha256": "B8E3B4FF3F706634FAF319586B998B6449EFE5D6B643775039C1F78F2FDF38F6"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.13/SolarVoyage-Windows.zip",
+      "size": 367944372,
+      "sha256": "B47EC95A1995E4B6641907A88AAC81E68B78475D96CA82AC0CC597E591B5F167"
     },
     "date": "2026.12.06"
   },
@@ -27,6 +27,13 @@
     }
   },
   "history": [
+    {
+      "version": "0.1.13",
+      "date": "2026.12.06",
+      "notes": [
+        "멀리서 천체 옆에 점이 두 개씩 보이던 것을 고쳤습니다 (이름표의 점을 없애고, 이름을 천체 높이에 맞춤)"
+      ]
+    },
     {
       "version": "0.1.12",
       "date": "2026.12.06",
