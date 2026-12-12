@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.1.16",
+    "version": "0.1.17",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.16/SolarVoyage-macOS.zip",
-      "size": 384828924,
-      "sha256": "EA13F04323EA6DF1D50FF49FD457493D7D734354A31FE2CA252F13BFB00DB75D"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.17/SolarVoyage-macOS.zip",
+      "size": 384829229,
+      "sha256": "A2226061AC07C7681548CDCCF5EAB8F80873CEF45922C9D5B1A12ED270F8B013"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.16/SolarVoyage-Windows.zip",
-      "size": 376394803,
-      "sha256": "D7E71BD20C6F8BD4692D053FF7F3E0ADAA0CBDA514DB3047B0BA999370CBDAC3"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.17/SolarVoyage-Windows.zip",
+      "size": 376395123,
+      "sha256": "9709A7183893A516352B66B06B555E81697102FE28CC421D0CF3A53B80282CD6"
     },
     "date": "2026.12.13"
   },
@@ -27,6 +27,13 @@
     }
   },
   "history": [
+    {
+      "version": "0.1.17",
+      "date": "2026.12.13",
+      "notes": [
+        "소행성을 골라 가까이 보면 옆에 어긋난 점이 하나 더 찍히던 것을 없앴습니다"
+      ]
+    },
     {
       "version": "0.1.16",
       "date": "2026.12.13",
