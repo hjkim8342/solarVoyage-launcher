@@ -1,17 +1,17 @@
 {
   "game": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.14/SolarVoyage-macOS.zip",
-      "size": 376378511,
-      "sha256": "410276F2A142D0B5E04AC1843810DC39C67DA403D9F610D661FB7E80D867FC8E"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.15/SolarVoyage-macOS.zip",
+      "size": 376378496,
+      "sha256": "042D5EBEC884B5DA50F2A63FD0CD3E8A066E21DEBB78D5D3366CC6A97FCA0A57"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.14/SolarVoyage-Windows.zip",
-      "size": 367944408,
-      "sha256": "CDD40838CFA2D622A8F6CA473CCD1D5A7359956338C4586C9F7E5F38B21C31A5"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.15/SolarVoyage-Windows.zip",
+      "size": 367944379,
+      "sha256": "F306F108A9F405DA9B6750EBEC55B6C4397B2CE9704BC0AAE5253BB9DB2D7580"
     },
-    "date": "2026.12.06"
+    "date": "2026.12.13"
   },
   "launcher": {
     "version": "1.0.5",
@@ -27,6 +27,14 @@
     }
   },
   "history": [
+    {
+      "version": "0.1.15",
+      "date": "2026.12.13",
+      "notes": [
+        "G로 가다가 F로 바꿔도 속도가 0이 되지 않고 그대로 이어집니다",
+        "G를 다시 눌러 꺼도 멈추지 않고 그때 속도를 유지합니다 (멈추려면 X)"
+      ]
+    },
     {
       "version": "0.1.14",
       "date": "2026.12.06",
