@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.1.15",
+    "version": "0.1.16",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.15/SolarVoyage-macOS.zip",
-      "size": 376378496,
-      "sha256": "042D5EBEC884B5DA50F2A63FD0CD3E8A066E21DEBB78D5D3366CC6A97FCA0A57"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.16/SolarVoyage-macOS.zip",
+      "size": 384828924,
+      "sha256": "EA13F04323EA6DF1D50FF49FD457493D7D734354A31FE2CA252F13BFB00DB75D"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.15/SolarVoyage-Windows.zip",
-      "size": 367944379,
-      "sha256": "F306F108A9F405DA9B6750EBEC55B6C4397B2CE9704BC0AAE5253BB9DB2D7580"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.16/SolarVoyage-Windows.zip",
+      "size": 376394803,
+      "sha256": "D7E71BD20C6F8BD4692D053FF7F3E0ADAA0CBDA514DB3047B0BA999370CBDAC3"
     },
     "date": "2026.12.13"
   },
@@ -27,6 +27,15 @@
     }
   },
   "history": [
+    {
+      "version": "0.1.16",
+      "date": "2026.12.13",
+      "notes": [
+        "소리가 생겼습니다: 배경음, 우주선(엔진 · 부스트), 천체",
+        "태양과 행성은 저마다 다른 소리를 냅니다. 가까이 가거나 선택 시점으로 가까이 보면 들립니다",
+        "Esc → 설정에서 배경음 · 우주선 · 천체 크기를 따로 조절할 수 있습니다"
+      ]
+    },
     {
       "version": "0.1.15",
       "date": "2026.12.13",
