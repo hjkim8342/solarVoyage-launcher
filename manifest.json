@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.1.17",
+    "version": "0.2.0",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.17/SolarVoyage-macOS.zip",
-      "size": 384829229,
-      "sha256": "A2226061AC07C7681548CDCCF5EAB8F80873CEF45922C9D5B1A12ED270F8B013"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.2.0/SolarVoyage-macOS.zip",
+      "size": 407824794,
+      "sha256": "01224E5748DAB7ACB79FE3E23ED0A9B6CF488834EC09DF1967BF48F4430B2038"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.1.17/SolarVoyage-Windows.zip",
-      "size": 376395123,
-      "sha256": "9709A7183893A516352B66B06B555E81697102FE28CC421D0CF3A53B80282CD6"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.2.0/SolarVoyage-Windows.zip",
+      "size": 399400408,
+      "sha256": "4F80A9F078FED540DE63EF6D689F4F48C0999E39C370EBD40EB8AB5C8F823D08"
     },
     "date": "2026.12.13"
   },
@@ -27,6 +27,18 @@
     }
   },
   "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026.12.13",
+      "notes": [
+        "궤도 계산(O): 고른 천체까지 직선 · 연료 절약 궤도 · 달 스윙바이 · 행성 스윙바이를 비교하고, 걸리는 시간 · 속도 · 도착일을 보여 줍니다",
+        "고른 길로 자동 비행: 분사 시점과 스윙바이를 거쳐 도착하면 선회합니다",
+        "중력 비행(J): 태양 · 행성 · 큰 위성이 우주선을 끌어당기고, 예상 경로가 선으로 보입니다",
+        "실제 탐사선 재현(P): 보이저 1 · 2호, 카시니, 파커, 다누리, 아폴로 11호 등 12대를 발사 때로 돌아가 따라갑니다",
+        "재현 중 Space로 멈춤 · 재생, [ ]로 이전 · 다음 사건으로 건너뜁니다",
+        "행성과 달의 위치가 NASA JPL 자료로 더 정확해졌습니다"
+      ]
+    },
     {
       "version": "0.1.17",
       "date": "2026.12.13",
