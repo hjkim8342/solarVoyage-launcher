@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.2.1",
+    "version": "0.3.0",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.2.1/SolarVoyage-macOS.zip",
-      "size": 407841960,
-      "sha256": "EF7C2F2588C5931FF9A4EFD5DCD2370E3DE66FAEB8D27D20276B59DCA302A420"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.0/SolarVoyage-macOS.zip",
+      "size": 408805141,
+      "sha256": "3441603D8BD7028C8669BCF0C113CE09DA35B8A8235BA505338D15E9D18FEC08"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.2.1/SolarVoyage-Windows.zip",
-      "size": 399401627,
-      "sha256": "4B04204448B1734560FE6234AE1F1341E00007491CF1589EB1FEBC60609D9E7D"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.0/SolarVoyage-Windows.zip",
+      "size": 400346914,
+      "sha256": "42460F952BCED3DF4CB20B108FBC21BC5E48A76241DD694055E8015356FAA6F4"
     },
     "date": "2026.12.15"
   },
@@ -27,6 +27,20 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.0",
+      "date": "2026.12.15",
+      "notes": [
+        "공격 창(C)과 발사(Z) 추가: 레이저, 핵, 천체 소환",
+        "소행성 · 행성 · 항성을 소환해 부딪치면 크기와 속도에 따라 1 ~ 5등급의 다른 장면이 나옵니다",
+        "지구 같은 암석 천체는 녹고, 갈라지고, 조각나 흩어집니다. 가스 행성은 빛나는 가스로 부풀어 흩어집니다",
+        "태양이 터지면 초신성처럼 폭발하고 성운이 남습니다",
+        "태양이나 행성이 사라지면 남은 행성 · 위성의 궤도가 실제 중력대로 바뀝니다",
+        "발사하면 장면에 맞게 배속이 자동으로 바뀝니다 (배속 키를 누르면 직접 조절)",
+        "공격 창에서 천체 되돌리기. 게임을 다시 켜도 처음 상태로 돌아옵니다",
+        "레이저 · 발사 · 충돌 · 초신성 소리 추가"
+      ]
+    },
     {
       "version": "0.2.1",
       "date": "2026.12.15",
