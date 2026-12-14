@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.3.2",
+    "version": "0.3.3",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.2/SolarVoyage-macOS.zip",
-      "size": 408685273,
-      "sha256": "D795D375EFDC4DD5524DF0563AF8F6B47177B68A9C3E78EABBDA38B59921CF42"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.3/SolarVoyage-macOS.zip",
+      "size": 408687853,
+      "sha256": "401E556D6D66E6D0062F5B7B86930483F1933B46367606FEED1BD6F92BA05473"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.2/SolarVoyage-Windows.zip",
-      "size": 400236642,
-      "sha256": "053289487A37FABC4934C0E3FA5DAE6CCAF8742208690F89FDB8DBC1F1B8055D"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.3/SolarVoyage-Windows.zip",
+      "size": 400239517,
+      "sha256": "B973DF33210688AC05E8D1E78AEAB7E6B8BA158C02E1FDF60EF5253F14572121"
     },
     "date": "2026.12.15"
   },
@@ -27,6 +27,18 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.3",
+      "date": "2026.12.15",
+      "notes": [
+        "충돌로 달궈진 곳이 계산한 빠르기로 식습니다. 다 식으면 목성 같은 가스 행성은 원래 모습으로 돌아옵니다",
+        "같은 천체를 거듭 맞히면 에너지가 쌓여서 피해 등급이 올라가고, 결국 부서집니다",
+        "충돌 자국이 천체마다 16개에서 128개까지 남습니다",
+        "배속에 1분 = 5년, 1분 = 10년을 더했습니다",
+        "충돌 빛이 비출 때 명암 경계가 칼로 자른 듯하던 문제를 고쳤습니다",
+        "아주 먼 미래(수십만 년 뒤)에 토성 궤도가 깨지던 문제를 고쳤습니다"
+      ]
+    },
     {
       "version": "0.3.2",
       "date": "2026.12.15",
