@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.3.1",
+    "version": "0.3.2",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.1/SolarVoyage-macOS.zip",
-      "size": 408695503,
-      "sha256": "B51B2C0DC5C1B59765EDE23A727B8CB1CB4801C88E733AE5D990CAE1FE4EBDE3"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.2/SolarVoyage-macOS.zip",
+      "size": 408685273,
+      "sha256": "D795D375EFDC4DD5524DF0563AF8F6B47177B68A9C3E78EABBDA38B59921CF42"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.1/SolarVoyage-Windows.zip",
-      "size": 400237601,
-      "sha256": "4CBAD59A2A31266105C5B18659A26AD2CF236B956423F126F44A45A25B1BB750"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.2/SolarVoyage-Windows.zip",
+      "size": 400236642,
+      "sha256": "053289487A37FABC4934C0E3FA5DAE6CCAF8742208690F89FDB8DBC1F1B8055D"
     },
     "date": "2026.12.15"
   },
@@ -27,6 +27,18 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.2",
+      "date": "2026.12.15",
+      "notes": [
+        "조종석 시점에 정면(기수 방향)을 알려 주는 십자를 넣었습니다",
+        "중력 비행의 보라색 선 · 점 · 원을 없앴습니다",
+        "충돌 섬광이 한순간에 번쩍하지 않고, 충돌 에너지와 속도로 계산한 빠르기로 커졌다가 식습니다",
+        "주변 천체와 우주선을 비추는 빛이 광속으로 도착합니다",
+        "계산 없이 그려 넣던 연기, 버섯구름, 불덩어리를 없앴습니다",
+        "초신성 성운이 우주선과 천체 앞으로 나오던 문제를 고쳤습니다"
+      ]
+    },
     {
       "version": "0.3.1",
       "date": "2026.12.15",
