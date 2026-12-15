@@ -1,0 +1,95 @@
+{
+ "version": "0.3.6",
+ "dir": "v0.3.6-8fe9ff9f",
+ "loader": "loader.js",
+ "framework": {
+  "parts": [
+   "framework.js.gz.0"
+  ],
+  "size": 80362,
+  "raw": 333408
+ },
+ "code": {
+  "parts": [
+   "code.wasm.gz.0"
+  ],
+  "size": 12686739,
+  "raw": 45260852
+ },
+ "data": {
+  "parts": [
+   "game.data.gz.0",
+   "game.data.gz.1",
+   "game.data.gz.2",
+   "game.data.gz.3"
+  ],
+  "size": 319936825,
+  "raw": 344288962
+ },
+ "files": {
+  "comet_catalog.bin": {
+   "parts": [
+    "comet_catalog.bin.gz.0"
+   ],
+   "size": 70345,
+   "raw": 168628
+  },
+  "ephemeris.bin": {
+   "parts": [
+    "ephemeris.bin.gz.0"
+   ],
+   "size": 15916646,
+   "raw": 16349433
+  },
+  "minor_catalog.bin": {
+   "parts": [
+    "minor_catalog.bin.gz.0"
+   ],
+   "size": 1625811,
+   "raw": 2167980
+  },
+  "minor_named.json": {
+   "parts": [
+    "minor_named.json.gz.0"
+   ],
+   "size": 2022,
+   "raw": 7949
+  },
+  "minor_planets.bin": {
+   "parts": [
+    "minor_planets.bin.gz.0"
+   ],
+   "size": 38581957,
+   "raw": 44518980
+  },
+  "probes.bin": {
+   "parts": [
+    "probes.bin.gz.0"
+   ],
+   "size": 914093,
+   "raw": 969366
+  },
+  "probes.json": {
+   "parts": [
+    "probes.json.gz.0"
+   ],
+   "size": 6579,
+   "raw": 27864
+  },
+  "satellites.json": {
+   "parts": [
+    "satellites.json.gz.0"
+   ],
+   "size": 23230,
+   "raw": 213357
+  },
+  "stars.bin": {
+   "parts": [
+    "stars.bin.gz.0"
+   ],
+   "size": 1876221,
+   "raw": 2359108
+  }
+ },
+ "size": 391720830
+}
