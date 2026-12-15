@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.3.3",
+    "version": "0.3.4",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.3/SolarVoyage-macOS.zip",
-      "size": 408687853,
-      "sha256": "401E556D6D66E6D0062F5B7B86930483F1933B46367606FEED1BD6F92BA05473"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.4/SolarVoyage-macOS.zip",
+      "size": 408692782,
+      "sha256": "37E7B8476380EC8DB3C6A3998C2EC3D4AF59D6781EC5068752FDC82ACC0DB4B1"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.3/SolarVoyage-Windows.zip",
-      "size": 400239517,
-      "sha256": "B973DF33210688AC05E8D1E78AEAB7E6B8BA158C02E1FDF60EF5253F14572121"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.4/SolarVoyage-Windows.zip",
+      "size": 400238608,
+      "sha256": "4A32EA937A41C0E7AE266FA5BFA454C563F0350C05793186139EE0375CCB68AC"
     },
     "date": "2026.12.15"
   },
@@ -27,6 +27,15 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.4",
+      "date": "2026.12.15",
+      "notes": [
+        "같은 곳을 여러 번 맞혀도 크레이터 테두리가 하늘로 솟지 않습니다. 겹치면 새 크레이터가 옛것을 덮고 넓어집니다",
+        "큰 크레이터는 실제 측정값대로 납작해집니다 (중력이 셀수록 얕다)",
+        "충돌 자국이 불에 탄 듯 검지 않고, 드러난 흙과 암석 색이 됩니다"
+      ]
+    },
     {
       "version": "0.3.3",
       "date": "2026.12.15",
