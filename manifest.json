@@ -1,17 +1,17 @@
 {
   "game": {
-    "version": "0.3.4",
+    "version": "0.3.5",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.4/SolarVoyage-macOS.zip",
-      "size": 408692782,
-      "sha256": "37E7B8476380EC8DB3C6A3998C2EC3D4AF59D6781EC5068752FDC82ACC0DB4B1"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.5/SolarVoyage-macOS.zip",
+      "size": 408691558,
+      "sha256": "8B7AB6A211512FD7484028ABE1916A499247AD06C008CA25BB8CA757E3ED2986"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.4/SolarVoyage-Windows.zip",
-      "size": 400238608,
-      "sha256": "4A32EA937A41C0E7AE266FA5BFA454C563F0350C05793186139EE0375CCB68AC"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.5/SolarVoyage-Windows.zip",
+      "size": 400238238,
+      "sha256": "B89A5264D29108D6449446D6D1306640BF3028BF0B065237E18CA2B9841FCE02"
     },
-    "date": "2026.12.15"
+    "date": "2026.12.16"
   },
   "launcher": {
     "version": "1.0.6",
@@ -27,6 +27,14 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.5",
+      "date": "2026.12.16",
+      "notes": [
+        "태양 둘레에 덧그리던 빛 번짐을 없앴습니다. 태양은 원반만 보이고, 아주 멀면 밝은 점으로 보입니다",
+        "화면에 덧씌우던 빛 번짐과 가장자리 어둡게 하는 효과를 없앴습니다"
+      ]
+    },
     {
       "version": "0.3.4",
       "date": "2026.12.15",
