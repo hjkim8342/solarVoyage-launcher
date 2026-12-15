@@ -23,7 +23,7 @@ public static class SelfUpdater
     }
 
     /// <summary>macOS: 지금 실행 중인 런처 .app 번들 경로 (개발 중 dotnet run이면 null).</summary>
-    private static string? MacBundle()
+    public static string? MacBundle()
     {
         var dir = Path.GetDirectoryName(Environment.ProcessPath);
         while (dir != null && !dir.EndsWith(".app", StringComparison.OrdinalIgnoreCase))
@@ -36,7 +36,7 @@ public static class SelfUpdater
     {
         try
         {
-            var target = OperatingSystem.IsMacOS() ? MacBundle() : Environment.ProcessPath;
+            var target = SelfInstaller.Installed ?? (OperatingSystem.IsMacOS() ? MacBundle() : Environment.ProcessPath);
             if (target == null)
                 return false;
             var parent = Path.GetDirectoryName(target)!;
@@ -63,7 +63,7 @@ public static class SelfUpdater
 
         if (OperatingSystem.IsWindows())
         {
-            var current = Environment.ProcessPath!;
+            var current = SelfInstaller.Installed ?? Environment.ProcessPath!;
             var fresh = Directory.EnumerateFiles(dir, "SolarVoyageLauncher.exe", SearchOption.AllDirectories).FirstOrDefault()
                         ?? throw new FileNotFoundException("새 런처 파일이 없습니다.");
             File.Move(current, current + ".old", overwrite: true);
@@ -74,7 +74,7 @@ public static class SelfUpdater
 
         if (OperatingSystem.IsMacOS())
         {
-            var bundle = MacBundle() ?? throw new InvalidOperationException("런처 앱 위치를 찾지 못했습니다.");
+            var bundle = SelfInstaller.Installed ?? MacBundle() ?? throw new InvalidOperationException("런처 앱 위치를 찾지 못했습니다.");
             var fresh = Directory.EnumerateDirectories(dir, "*.app", SearchOption.TopDirectoryOnly).FirstOrDefault()
                         ?? throw new FileNotFoundException("새 런처 앱이 없습니다.");
             // 새 앱 이름(제목이 바뀌었으면 새 이름)으로 같은 폴더에 넣는다

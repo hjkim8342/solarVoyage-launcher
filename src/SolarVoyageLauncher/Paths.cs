@@ -22,7 +22,10 @@ public static class Paths
     private sealed class Settings
     {
         public string? InstallRoot { get; set; }
+        public bool ShortcutsMade { get; set; }
     }
+
+    private static Settings _settings = new();
 
     public static string Root { get; private set; } = LoadRoot();
 
@@ -41,6 +44,7 @@ public static class Paths
             if (File.Exists(SettingsFile))
             {
                 var s = JsonSerializer.Deserialize<Settings>(File.ReadAllText(SettingsFile), Manifest.Json);
+                _settings = s ?? new Settings();
                 if (!string.IsNullOrWhiteSpace(s?.InstallRoot))
                     return Path.GetFullPath(s.InstallRoot);
             }
@@ -56,8 +60,25 @@ public static class Paths
     public static void SetRoot(string root)
     {
         Root = Path.GetFullPath(root);
+        _settings.InstallRoot = IsDefault ? null : Root;
+        SaveSettings();
+    }
+
+    /// <summary>Windows 바로가기를 이미 만들었는지.</summary>
+    public static bool ShortcutsMade
+    {
+        get => _settings.ShortcutsMade;
+        set
+        {
+            _settings.ShortcutsMade = value;
+            SaveSettings();
+        }
+    }
+
+    private static void SaveSettings()
+    {
         Directory.CreateDirectory(DefaultRoot);
-        File.WriteAllText(SettingsFile, JsonSerializer.Serialize(new Settings { InstallRoot = IsDefault ? null : Root }, Manifest.Json));
+        File.WriteAllText(SettingsFile, JsonSerializer.Serialize(_settings, Manifest.Json));
     }
 
     /// <summary>사용자가 고른 폴더 → 설치 폴더: 이름이 SolarVoyage면 그대로, 아니면 그 안에 SolarVoyage 폴더를 만든다.</summary>

@@ -12,6 +12,12 @@ internal static class Program
     {
         Args = args;
         SelfUpdater.CleanupAfterUpdate();
+        // 확인용: --install-self (창 없이 런처만 제자리에 넣고 끝낸다)
+        if (args.Contains("--install-self"))
+        {
+            Console.WriteLine(SelfInstaller.Install(repair: false) ?? "할 일 없음");
+            return;
+        }
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 

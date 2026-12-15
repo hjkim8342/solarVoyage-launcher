@@ -8,10 +8,10 @@
 
 | 운영체제 | 파일 | 설치 |
 |---|---|---|
-| macOS 12 이상 (Apple Silicon · Intel) | `SolarVoyageLauncher-macOS.zip` | 압축을 풀고 `태양계 둘러보기.app`을 응용 프로그램 폴더로 옮깁니다 |
-| Windows 10 / 11 (64비트) | `SolarVoyageLauncher-Windows.zip` | 압축을 풀고 `SolarVoyageLauncher.exe`를 원하는 폴더에 둡니다 |
+| macOS 12 이상 (Apple Silicon · Intel) | `SolarVoyageLauncher-macOS.zip` | 압축을 풀고 `태양계 둘러보기.app`을 엽니다 |
+| Windows 10 / 11 (64비트) | `SolarVoyageLauncher-Windows.zip` | 압축을 풀고 `SolarVoyageLauncher.exe`를 엽니다 |
 
-런처를 켜고 **설치**를 누르면 게임(약 370 MB)을 받습니다. 그다음부터는 켤 때마다 새 버전을 확인해서 **업데이트** 버튼을 띄웁니다. 런처 자신도 스스로 업데이트합니다.
+런처를 켜고 **설치**를 누르면 게임(약 400 MB)을 받습니다. 이때 런처도 macOS는 응용 프로그램 폴더로 옮겨지고, Windows는 시작 메뉴와 바탕 화면에 바로가기가 생깁니다. 그다음부터는 켤 때마다 새 버전을 확인해서 **업데이트** 버튼을 띄웁니다. 런처 자신도 스스로 업데이트합니다.
 
 ### 처음 실행할 때 경고가 뜨면
 
@@ -29,7 +29,7 @@
 | macOS | `~/Library/Application Support/SolarVoyage` |
 | Windows | `%LOCALAPPDATA%\SolarVoyage` |
 
-관리자 권한 없이 사용자 폴더에 설치합니다. 지우려면 런처와 위 폴더를 지우면 됩니다 (런처의 **설치 폴더 열기**로 바로 열 수 있습니다).
+관리자 권한 없이 사용자 폴더에 설치합니다. 지우려면 위 폴더와 함께 macOS는 응용 프로그램 폴더의 `태양계 둘러보기`, Windows는 시작 메뉴 · 바탕 화면의 바로가기를 지우면 됩니다 (런처의 **설치 폴더 열기**로 바로 열 수 있습니다).
 
 ## 이 저장소
 

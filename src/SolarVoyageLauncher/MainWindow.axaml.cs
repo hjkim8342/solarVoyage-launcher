@@ -192,6 +192,16 @@ public partial class MainWindow : Window
             Refresh();
             ShowNotes(); // "설치됨" 표시 갱신
             StatusTitle.Text = $"v{game.Version} {verb} 완료";
+            // 게임은 이미 설치됐으니 런처를 옮기지 못해도 설치 실패로 치지 않는다
+            try
+            {
+                if (await Task.Run(() => SelfInstaller.Install(repair: reinstall)) is { } done)
+                    StatusDetail.Text = done;
+            }
+            catch (Exception ex)
+            {
+                StatusDetail.Text = $"런처를 앱 목록에 넣지 못했습니다 · {ex.Message}";
+            }
         }
         catch (OperationCanceledException)
         {
