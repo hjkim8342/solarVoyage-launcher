@@ -21,19 +21,13 @@ dotnet publish $PROJ -c Release -r win-x64 --self-contained -p:PublishSingleFile
 mkdir -p $OUT/win-zip && cp $OUT/win/SolarVoyageLauncher.exe $OUT/win-zip/
 (cd $OUT/win-zip && ditto -c -k --norsrc --noextattr . $OUT/SolarVoyageLauncher-Windows.zip)
 
-# macOS: 두 CPU용을 따로 만들어 한 .app에 넣고, 실행 스크립트가 맞는 쪽을 고른다
+# macOS: 두 CPU용을 따로 만들어 한 .app에 넣고, 작은 실행 파일(launch.c)이 맞는 쪽을 고른다
 APP="$OUT/태양계 둘러보기.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 for rid in osx-arm64 osx-x64; do
   dotnet publish $PROJ -c Release -r $rid --self-contained -p:DebugType=none -o "$APP/Contents/MacOS/$rid" >/dev/null
 done
-cat > "$APP/Contents/MacOS/launch" <<'SH'
-#!/bin/sh
-DIR="$(cd "$(dirname "$0")" && pwd)"
-if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = "1" ]; then ARCH=osx-arm64; else ARCH=osx-x64; fi
-exec "$DIR/$ARCH/SolarVoyageLauncher" "$@"
-SH
-chmod +x "$APP/Contents/MacOS/launch"
+clang -O2 -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -o "$APP/Contents/MacOS/launch" $ROOT/tools/launch.c
 ICONSET=$OUT/icon.iconset && mkdir -p $ICONSET
 SRC=$ROOT/src/SolarVoyageLauncher/Assets/icon.png
 for s in 16 32 128 256 512; do
@@ -54,6 +48,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleExecutable</key><string>launch</string>
   <key>CFBundleIconFile</key><string>icon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.simulation-games</string>
   <key>LSMinimumSystemVersion</key><string>12.0</string>
   <key>NSHighResolutionCapable</key><true/>
 </dict>

@@ -163,8 +163,12 @@ public static class SelfInstaller
         const string script = """
             while kill -0 "$1" 2>/dev/null; do sleep 0.5; done
             [ -d "$3" ] && rm -rf "$2"
+            # 앱 목록이 지운 쪽을 계속 가리키지 않게 다시 등록한다
+            "$4" -u "$2" >/dev/null 2>&1
+            "$4" -f "$3" >/dev/null 2>&1
             """;
-        Process.Start(new ProcessStartInfo("/bin/sh", ["-c", script, "svl-install", Environment.ProcessId.ToString(), old, target]) { UseShellExecute = false });
+        const string register = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister";
+        Process.Start(new ProcessStartInfo("/bin/sh", ["-c", script, "svl-install", Environment.ProcessId.ToString(), old, target, register]) { UseShellExecute = false });
     }
 
     /// <summary>
