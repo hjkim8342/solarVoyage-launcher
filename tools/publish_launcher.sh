@@ -62,7 +62,8 @@ PLIST
 # 인증서가 없어 임시(ad-hoc) 서명: Apple Silicon에서 실행되려면 최소한 이 서명이 있어야 한다
 codesign --force --deep --sign - "$APP"
 (cd $OUT && ditto -c -k --keepParent "태양계 둘러보기.app" SolarVoyageLauncher-macOS.zip)
-ls -l $OUT/*.zip
+$ROOT/tools/make_dmg.sh "$APP" $OUT/SolarVoyageLauncher-macOS.dmg
+ls -l $OUT/*.zip $OUT/*.dmg
 
 [[ "${1:-}" == "--build" ]] && exit 0
 
@@ -70,8 +71,9 @@ TAG=launcher-v$VERSION
 BASE=https://github.com/$REPO/releases/download/$TAG
 gh release create $TAG --repo $REPO --title "태양계 둘러보기 런처 v$VERSION" \
   --notes "태양계 둘러보기 런처 v$VERSION — 게임 설치 · 업데이트 · 실행. 켜 둔 런처는 스스로 이 버전으로 업데이트합니다." \
-  $OUT/SolarVoyageLauncher-macOS.zip $OUT/SolarVoyageLauncher-Windows.zip
+  $OUT/SolarVoyageLauncher-macOS.dmg $OUT/SolarVoyageLauncher-macOS.zip $OUT/SolarVoyageLauncher-Windows.zip
 python3 $ROOT/tools/manifest.py launcher $VERSION $OUT/SolarVoyageLauncher-macOS.zip $OUT/SolarVoyageLauncher-Windows.zip \
-  $BASE/SolarVoyageLauncher-macOS.zip $BASE/SolarVoyageLauncher-Windows.zip
+  $BASE/SolarVoyageLauncher-macOS.zip $BASE/SolarVoyageLauncher-Windows.zip \
+  $OUT/SolarVoyageLauncher-macOS.dmg $BASE/SolarVoyageLauncher-macOS.dmg
 cd $ROOT && git add manifest.json && git commit -q -m "Launcher v$VERSION" && git push -q origin main
 echo "배포 완료: $TAG"

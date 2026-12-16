@@ -24,6 +24,11 @@
       "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/launcher-v1.0.6/SolarVoyageLauncher-Windows.zip",
       "size": 45248774,
       "sha256": "F5CEFA41A1F55B0799D093B93BC5B96D324E5EE7B6744E387A4832D5848913F2"
+    },
+    "macDmg": {
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/launcher-v1.0.6/SolarVoyageLauncher-macOS.dmg",
+      "size": 105440690,
+      "sha256": "C2E62B8A031180835B6AB8F1EFA864FAC82779337365188C8717CA49DF46E3C9"
     }
   },
   "history": [

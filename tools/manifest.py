@@ -2,7 +2,9 @@
 """manifest.json 고치기 (배포 스크립트가 부른다).
 
   manifest.py game     VERSION MAC_ZIP WIN_ZIP MAC_URL WIN_URL NOTES_FILE
-  manifest.py launcher VERSION MAC_ZIP WIN_ZIP MAC_URL WIN_URL
+  manifest.py launcher VERSION MAC_ZIP WIN_ZIP MAC_URL WIN_URL MAC_DMG MAC_DMG_URL
+
+mac · windows zip은 런처가 스스로 업데이트할 때, macDmg는 사람이 웹페이지에서 받을 때 쓴다.
 
 NOTES_FILE: 한 줄에 소식 하나. 게임 버전을 올리면 history 맨 앞에 넣는다.
 """
@@ -32,6 +34,7 @@ def main():
         m["history"] = [h for h in m.get("history", []) if h.get("version") != version]
         m["history"].insert(0, {"version": version, "date": today, "notes": notes})
     elif kind == "launcher":
+        entry["macDmg"] = package(sys.argv[7], sys.argv[8])
         m["launcher"] = entry
     else:
         sys.exit("kind는 game 또는 launcher")
