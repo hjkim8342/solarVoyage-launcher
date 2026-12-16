@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.3.6",
+    "version": "0.3.7",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.6/SolarVoyage-macOS.zip",
-      "size": 408698631,
-      "sha256": "91E6EA0AA4380A9AF432DDE3792308E8B699395E00E96E8DF930BAFB4302381C"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.7/SolarVoyage-macOS.zip",
+      "size": 408709312,
+      "sha256": "E15C54E1EB8116D7C47F0594DD4779E21B3242A4E819CDD6026840A7782DA285"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.6/SolarVoyage-Windows.zip",
-      "size": 400245313,
-      "sha256": "69371CF1BE6045C211307F5C5C6F677103519F19D1AE61DCDF4F810CC977BDE3"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.7/SolarVoyage-Windows.zip",
+      "size": 400255949,
+      "sha256": "C567829CADF484884EF31C624F5294F946BB5C526E627CD0BC560C536988B10E"
     },
     "date": "2026.12.16"
   },
@@ -32,6 +32,15 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.7",
+      "date": "2026.12.16",
+      "notes": [
+        "궤도 계산이 스윙바이를 여러 번 하는 길도 찾습니다 (최대 6번, 달 스윙바이 뒤에 행성 스윙바이를 이어 가는 길도)",
+        "궤도 계산 목록이 연료가 적게 드는 길부터 나오고, 스윙바이가 더 아끼면 바로 가는 궤도는 빠집니다",
+        "달 스윙바이는 지구를 선회하는 중일 때만 나옵니다"
+      ]
+    },
     {
       "version": "0.3.6",
       "date": "2026.12.16",
