@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.3.9",
+    "version": "0.3.10",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.9/SolarVoyage-macOS.zip",
-      "size": 408711414,
-      "sha256": "21D57223CDC1E42CFF5FB307E274BC2E21A6FAD48857DEDB3572387CEBD8A1B7"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.10/SolarVoyage-macOS.zip",
+      "size": 408711912,
+      "sha256": "1FBAC43F04383E7386B47D9F21B785BD678DE720A1D4C7474AFD727D10F4D283"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.9/SolarVoyage-Windows.zip",
-      "size": 400258038,
-      "sha256": "4DAF959D3C9392A655E9BFE04B73EBE99036A32905A8662B0B6891343B696D82"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.10/SolarVoyage-Windows.zip",
+      "size": 400258542,
+      "sha256": "FF28388972E44FAEE9A8E292B525EF28A9CFB62D468859C1C3F457B9EF0648C3"
     },
     "date": "2026.12.18"
   },
@@ -32,6 +32,16 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.10",
+      "date": "2026.12.18",
+      "notes": [
+        "궤도 계산: 스윙바이마다 예상 속도를 전 → 후로 보여 줍니다",
+        "궤도 계산: 도착 속도가 스윙바이로 얼마나 줄어드는지, 도착 분사로 선회 속도까지 얼마나 줄이는지 보여 줍니다",
+        "스윙바이의 목적을 알기 쉽게 고쳤습니다 (예: 지구 선회 속도에 맞추기 위한 감속)",
+        "\"연료 절약 궤도\"의 이름을 \"고효율 궤도\"로 바꿨습니다"
+      ]
+    },
     {
       "version": "0.3.9",
       "date": "2026.12.18",
