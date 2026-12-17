@@ -1,27 +1,27 @@
 {
  "version": "0.3.11",
- "dir": "v0.3.11-3c22baa8",
+ "dir": "v0.3.11-99f95304",
  "loader": "loader.js",
  "framework": {
   "parts": [
    "framework.js.gz.0"
   ],
-  "size": 80161,
-  "raw": 331600
+  "size": 80204,
+  "raw": 331683
  },
  "code": {
   "parts": [
    "code.wasm.gz.0"
   ],
-  "size": 12763148,
-  "raw": 45485561
+  "size": 12766975,
+  "raw": 45488796
  },
  "data": {
   "parts": [
    "game.data.gz.0"
   ],
-  "size": 81881311,
-  "raw": 91924617
+  "size": 81881637,
+  "raw": 91925365
  },
  "files": {
   "comet_catalog.bin": {
@@ -74,5 +74,5 @@
    "raw": 2359108
   }
  },
- "size": 117858293
+ "size": 117862489
 }
