@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.3.10",
+    "version": "0.3.11",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.10/SolarVoyage-macOS.zip",
-      "size": 408711912,
-      "sha256": "1FBAC43F04383E7386B47D9F21B785BD678DE720A1D4C7474AFD727D10F4D283"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.11/SolarVoyage-macOS.zip",
+      "size": 408719717,
+      "sha256": "55277E885122D9D22499B7820892553444BF0811DD0584FF53EA78676CF5AA78"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.10/SolarVoyage-Windows.zip",
-      "size": 400258542,
-      "sha256": "FF28388972E44FAEE9A8E292B525EF28A9CFB62D468859C1C3F457B9EF0648C3"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.11/SolarVoyage-Windows.zip",
+      "size": 400266154,
+      "sha256": "8A057657E1927EE74A8426383E53FEE2AA1C4B0F7BC552AA4FCE0DEE1613F3FB"
     },
     "date": "2026.12.18"
   },
@@ -32,6 +32,16 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.11",
+      "date": "2026.12.18",
+      "notes": [
+        "폰 브라우저판: 아이폰(iOS 26 이상)과 안드로이드의 Chrome에서 손가락으로 조종",
+        "웹판은 실행할 수 없는 브라우저(Safari, Firefox 등)면 시작 전에 알려 준다",
+        "켤 때 쓰는 메모리를 크게 줄임",
+        "웹판에서 일부 기호가 네모로 보이던 문제 고침"
+      ]
+    },
     {
       "version": "0.3.10",
       "date": "2026.12.18",
