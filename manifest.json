@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.3.8",
+    "version": "0.3.9",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.8/SolarVoyage-macOS.zip",
-      "size": 408710533,
-      "sha256": "34CA21D662C5C3EFAF1E87F0FFA580C0A10C1B32CB1296A596B022723E306704"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.9/SolarVoyage-macOS.zip",
+      "size": 408711414,
+      "sha256": "21D57223CDC1E42CFF5FB307E274BC2E21A6FAD48857DEDB3572387CEBD8A1B7"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.8/SolarVoyage-Windows.zip",
-      "size": 400257153,
-      "sha256": "0BD71CE1F9EB91FC0ADF1A5DAC00F217D0E4BBDD6B25BC0BC7C05DACE73E3122"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.9/SolarVoyage-Windows.zip",
+      "size": 400258038,
+      "sha256": "4DAF959D3C9392A655E9BFE04B73EBE99036A32905A8662B0B6891343B696D82"
     },
     "date": "2026.12.18"
   },
@@ -32,6 +32,15 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.9",
+      "date": "2026.12.18",
+      "notes": [
+        "스윙바이할 때 우주선 방향과 조종석 화면이 갑자기 확 돌아가던 오류를 고쳤습니다",
+        "분사하거나 선회를 시작할 때 우주선이 부드럽게 돕니다",
+        "행성에 다가가거나 멀어질 때 궤도선과 지점 표시가 다른 자리로 건너뛰던 오류를 고쳤습니다"
+      ]
+    },
     {
       "version": "0.3.8",
       "date": "2026.12.18",
