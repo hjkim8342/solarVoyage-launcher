@@ -1,6 +1,6 @@
 {
- "version": "0.3.12",
- "dir": "v0.3.12-7b10e36e",
+ "version": "0.3.13",
+ "dir": "v0.3.13-4487061d",
  "loader": "loader.js",
  "framework": {
   "parts": [
@@ -13,15 +13,15 @@
   "parts": [
    "code.wasm.gz.0"
   ],
-  "size": 12771876,
-  "raw": 45495068
+  "size": 12771609,
+  "raw": 45495806
  },
  "data": {
   "parts": [
    "game.data.gz.0"
   ],
-  "size": 81882084,
-  "raw": 91926521
+  "size": 87549766,
+  "raw": 100153973
  },
  "files": {
   "comet_catalog.bin": {
@@ -59,6 +59,20 @@
    "size": 3619398,
    "raw": 4200016
   },
+  "probes.bin": {
+   "parts": [
+    "probes.bin.gz.0"
+   ],
+   "size": 914093,
+   "raw": 969366
+  },
+  "probes.json": {
+   "parts": [
+    "probes.json.gz.0"
+   ],
+   "size": 6579,
+   "raw": 27864
+  },
   "satellites.json": {
    "parts": [
     "satellites.json.gz.0"
@@ -74,5 +88,5 @@
    "raw": 2359108
   }
  },
- "size": 117867837
+ "size": 124455924
 }
