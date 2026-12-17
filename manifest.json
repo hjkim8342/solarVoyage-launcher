@@ -1,15 +1,15 @@
 {
   "game": {
-    "version": "0.3.11",
+    "version": "0.3.12",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.11/SolarVoyage-macOS.zip",
-      "size": 408719717,
-      "sha256": "55277E885122D9D22499B7820892553444BF0811DD0584FF53EA78676CF5AA78"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.12/SolarVoyage-macOS.zip",
+      "size": 408721352,
+      "sha256": "5F7A5E0DED8EB4A4CEE755C34AB9304A716915AE6CACAA7669E0DECEAF2F02BA"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.11/SolarVoyage-Windows.zip",
-      "size": 400266154,
-      "sha256": "8A057657E1927EE74A8426383E53FEE2AA1C4B0F7BC552AA4FCE0DEE1613F3FB"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.12/SolarVoyage-Windows.zip",
+      "size": 400267780,
+      "sha256": "F0F89E62E991FFE527A1CDD75656A0A9D90B8BD5474239F7FA4108FF7F5AEC66"
     },
     "date": "2026.12.18"
   },
@@ -32,6 +32,16 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.12",
+      "date": "2026.12.18",
+      "notes": [
+        "궤도 계산: 지금 안 되는 스윙바이는 \"없음\" 대신 가장 가까운 출발일을 보여 주고, 누르면 그 날짜로 맞춘다",
+        "선회 중이 아니어도 곁에 있는 행성을 돌며 기다리면 떠날 수 있는 날을 알려 준다",
+        "폰 브라우저판: 홈 화면에 추가한 아이콘으로 열면 주소창 없이 전체 화면",
+        "폰 브라우저판: 폰을 세로로 두어도 늘 가로 화면"
+      ]
+    },
     {
       "version": "0.3.11",
       "date": "2026.12.18",
