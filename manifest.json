@@ -1,17 +1,17 @@
 {
   "game": {
-    "version": "0.3.7",
+    "version": "0.3.8",
     "mac": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.7/SolarVoyage-macOS.zip",
-      "size": 408709312,
-      "sha256": "E15C54E1EB8116D7C47F0594DD4779E21B3242A4E819CDD6026840A7782DA285"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.8/SolarVoyage-macOS.zip",
+      "size": 408710533,
+      "sha256": "34CA21D662C5C3EFAF1E87F0FFA580C0A10C1B32CB1296A596B022723E306704"
     },
     "windows": {
-      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.7/SolarVoyage-Windows.zip",
-      "size": 400255949,
-      "sha256": "C567829CADF484884EF31C624F5294F946BB5C526E627CD0BC560C536988B10E"
+      "url": "https://github.com/hjkim8342/solarVoyage-launcher/releases/download/game-v0.3.8/SolarVoyage-Windows.zip",
+      "size": 400257153,
+      "sha256": "0BD71CE1F9EB91FC0ADF1A5DAC00F217D0E4BBDD6B25BC0BC7C05DACE73E3122"
     },
-    "date": "2026.12.16"
+    "date": "2026.12.18"
   },
   "launcher": {
     "version": "1.0.7",
@@ -32,6 +32,16 @@
     }
   },
   "history": [
+    {
+      "version": "0.3.8",
+      "date": "2026.12.18",
+      "notes": [
+        "궤도 비행 중에도 왼쪽에 길 정보가 보입니다 (O로 끄고 켜기)",
+        "스윙바이마다 목적을 알려 줍니다",
+        "목표로 가는 동안 가운데 속도 오른쪽에 목표 기준 속도를 보여 줍니다 (스윙바이가 다 끝난 뒤부터)",
+        "같은 행성을 여러 번 스치는 길에서 궤도선이 태양 옆을 가로지르던 오류를 고쳤습니다"
+      ]
+    },
     {
       "version": "0.3.7",
       "date": "2026.12.16",
