@@ -1,6 +1,6 @@
 {
- "version": "0.3.14",
- "dir": "v0.3.14-a664cf45",
+ "version": "0.3.15",
+ "dir": "v0.3.15-c457d80e",
  "loader": "loader.js",
  "framework": {
   "parts": [
@@ -13,8 +13,8 @@
   "parts": [
    "code.wasm.gz.0"
   ],
-  "size": 12767184,
-  "raw": 45490517
+  "size": 12767333,
+  "raw": 45490654
  },
  "data": {
   "parts": [
@@ -88,5 +88,5 @@
    "raw": 2359108
   }
  },
- "size": 124450725
+ "size": 124450874
 }
